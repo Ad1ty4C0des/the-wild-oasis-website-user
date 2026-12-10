@@ -1,9 +1,10 @@
+/* Hallmark · unused module (no import) · kept for the owner to delete · tokens only */
 /* In app/_components/DateSelector.module.css */
 
 .calendar {
   --rdp-cell-size: 30px !important; /* Original was 32px or 40px */
-  --rdp-accent-color: #e97451 !important; /* accent-500 */
-  --rdp-background-color: #a35233 !important; /* accent-600 */
+  --rdp-accent-color: var(--color-accent) !important; /* accent-500 */
+  --rdp-background-color: var(--color-ink) !important; /* accent-600 */
   margin: 0 !important;
 }
 

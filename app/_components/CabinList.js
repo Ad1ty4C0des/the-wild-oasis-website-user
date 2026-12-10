@@ -20,9 +20,9 @@ async function CabinList({ filter }) {
     displayedCabins = cabins.filter((cabin) => cabin.maxCapacity >= 8);
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-element-gap">
-      {displayedCabins.map((cabin) => (
-        <CabinCard cabin={cabin} key={cabin.id} />
+    <div className="grid grid-cols-[minmax(0,1fr)] md:grid-cols-[repeat(2,minmax(0,1fr))] lg:grid-cols-[repeat(3,minmax(0,1fr))] gap-x-cols gap-y-2xl">
+      {displayedCabins.map((cabin, i) => (
+        <CabinCard cabin={cabin} key={cabin.id} revealDelay={(i % 3) * 90} />
       ))}
     </div>
   );

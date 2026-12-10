@@ -17,7 +17,7 @@ function RealtimeReservation({
 
   return (
     <>
-      <div className="px-unit-lg pb-1 flex justify-end">
+      <div className="px-lg pt-md flex justify-end">
         <LiveIndicator />
       </div>
       <DateSelector

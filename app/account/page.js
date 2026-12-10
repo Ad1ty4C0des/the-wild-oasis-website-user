@@ -15,16 +15,12 @@ export default async function Page() {
   const firstName = session.user.name?.split(" ").at(0) || "Guest";
 
   return (
-    <div className="space-y-unit-xl">
-      <header>
-        <h1 className="font-display text-headline-xl text-on-surface mb-unit-sm">
-          Welcome back, {firstName}.
-        </h1>
-        <p className="font-body text-body-lg text-on-surface-variant max-w-2xl">
-          Manage your upcoming stays, review past escapes, and update your
-          preferences for your next retreat into nature.
-        </p>
-      </header>
-    </div>
+    <header className="pb-xl">
+      <h1 className="text-display-s">{firstName}&apos;s guest area</h1>
+      <p className="lead mt-lg">
+        Manage your upcoming stays, review past escapes, and update your
+        preferences for your next retreat into nature.
+      </p>
+    </header>
   );
 }

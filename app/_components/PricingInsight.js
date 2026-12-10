@@ -34,15 +34,11 @@ Requirements:
   }
 
   return (
-    <div className="flex items-start gap-3 p-3.5 rounded-xl bg-surface-container-high/60 border border-outline-variant/30 backdrop-blur-sm">
-      <span className="text-base select-none mt-0.5">💡</span>
-      <p className="font-body text-xs sm:text-sm text-on-surface-variant leading-relaxed">
-        <span className="font-semibold text-ds-primary">Market Insight: </span>
-        {tip}
-      </p>
-    </div>
+    <p className="mt-md text-sm text-ink-2">
+      <span className="text-ink">Market insight. </span>
+      {tip}
+    </p>
   );
 }
 
 export default PricingInsight;
-

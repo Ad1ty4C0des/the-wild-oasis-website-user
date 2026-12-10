@@ -13,20 +13,18 @@ export default async function Page() {
 
   return (
     <div>
-      <h2 className="font-display text-headline-lg text-on-surface mb-2">
-        Update your guest profile
-      </h2>
+      <h1 className="text-display-s">Update your guest profile</h1>
 
-      <p className="font-body text-body-md text-on-surface-variant mb-8">
+      <p className="lead mt-md mb-xl">
         Providing the following information will make your check-in process
-        faster and smoother. See you soon!
+        faster and smoother. See you soon.
       </p>
 
       <UpdateProfileForm guest={guest}>
         <SelectCountry
           name="nationality"
           id="nationality"
-          className="px-4 py-3 bg-surface-container-high border border-outline-variant/50 text-on-surface w-full rounded-lg focus:ring-1 focus:ring-secondary focus:border-secondary transition-colors"
+          className="field"
           defaultCountry={guest.nationality}
         />
       </UpdateProfileForm>

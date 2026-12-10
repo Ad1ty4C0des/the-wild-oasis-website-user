@@ -2,11 +2,9 @@ import Spinner from "@/app/_components/Spinner";
 
 export default function Loading() {
   return (
-    <div className="grid items-center justify-center pt-32">
+    <div className="grid justify-items-center pt-3xl">
       <Spinner />
-      <p className="text-on-surface-variant text-body-lg">
-        Loading cabin data...
-      </p>
+      <p className="text-muted">Loading cabin data…</p>
     </div>
   );
 }

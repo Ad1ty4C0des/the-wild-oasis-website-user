@@ -9,34 +9,31 @@ export default async function Page({ params }) {
 
   return (
     <div>
-      <h2 className="font-display text-headline-lg text-on-surface mb-2">
-        Edit Reservation #{bookingId}
-      </h2>
-      <p className="font-body text-body-md text-on-surface-variant mb-8">
+      <h1 className="text-display-s">
+        Edit reservation <span className="num">#{bookingId}</span>
+      </h1>
+      <p className="lead mt-md mb-xl">
         Update details for your upcoming stay.
       </p>
 
       <form
         action={updateBooking}
-        className="glass-panel-subtle rounded-xl py-8 px-8 flex gap-6 flex-col"
+        className="stock p-lg md:p-xl flex gap-lg flex-col"
       >
         <input type="hidden" value={bookingId} name="bookingId" />
-        <div className="space-y-2">
-          <label
-            htmlFor="numGuests"
-            className="font-body text-label-sm text-on-surface-variant uppercase tracking-wider"
-          >
+        <div>
+          <label htmlFor="numGuests" className="field-label">
             How many guests?
           </label>
           <select
             name="numGuests"
             id="numGuests"
             defaultValue={numGuests}
-            className="px-4 py-3 bg-surface-container-high border border-outline-variant/50 text-on-surface w-full rounded-lg focus:ring-1 focus:ring-secondary focus:border-secondary transition-colors"
+            className="field"
             required
           >
             <option value="" key="">
-              Select number of guests...
+              Select number of guests…
             </option>
             {Array.from({ length: maxCapacity }, (_, i) => i + 1).map((x) => (
               <option value={x} key={x}>
@@ -46,24 +43,24 @@ export default async function Page({ params }) {
           </select>
         </div>
 
-        <div className="space-y-2">
-          <label
-            htmlFor="observations"
-            className="font-body text-label-sm text-on-surface-variant uppercase tracking-wider"
-          >
+        <div>
+          <label htmlFor="observations" className="field-label">
             Anything we should know about your stay?
           </label>
           <textarea
             name="observations"
+            id="observations"
             defaultValue={observations}
-            className="px-4 py-3 bg-surface-container-high border border-outline-variant/50 text-on-surface w-full rounded-lg focus:ring-1 focus:ring-secondary focus:border-secondary transition-colors min-h-[100px] resize-none"
+            className="field"
           />
         </div>
 
-        <div className="flex justify-end items-center gap-6">
-          <SubmitButton pendingLabel={"Updating..."}>
-            Update reservation
-          </SubmitButton>
+        <div className="flex justify-end pt-xs">
+          <div className="w-full sm:w-auto sm:min-w-[240px]">
+            <SubmitButton pendingLabel={"Updating…"}>
+              Update reservation
+            </SubmitButton>
+          </div>
         </div>
       </form>
     </div>

@@ -12,66 +12,61 @@ function UpdateProfileForm({ guest, children }) {
   return (
     <form
       action={updateGuest}
-      className="glass-panel-subtle rounded-xl py-8 px-8 flex gap-6 flex-col"
+      className="stock p-lg md:p-xl grid grid-cols-1 md:grid-cols-2 gap-x-xl gap-y-lg"
     >
-      <div className="space-y-2">
-        <label className="font-body text-label-sm text-on-surface-variant uppercase tracking-wider">
+      <div>
+        <label htmlFor="fullName" className="field-label">
           Full name
         </label>
         <input
           disabled
+          id="fullName"
           defaultValue={fullName}
           name="fullName"
-          className="px-4 py-3 bg-surface-container-high border border-outline-variant/50 text-on-surface w-full rounded-lg disabled:cursor-not-allowed disabled:opacity-50"
+          className="field"
         />
       </div>
 
-      <div className="space-y-2">
-        <label className="font-body text-label-sm text-on-surface-variant uppercase tracking-wider">
+      <div>
+        <label htmlFor="email" className="field-label">
           Email address
         </label>
         <input
           disabled
+          id="email"
           defaultValue={email}
           name="email"
-          className="px-4 py-3 bg-surface-container-high border border-outline-variant/50 text-on-surface w-full rounded-lg disabled:cursor-not-allowed disabled:opacity-50"
+          className="field"
         />
       </div>
 
-      <div className="space-y-2">
+      <div>
         <div className="flex items-center justify-between">
-          <label
-            htmlFor="nationality"
-            className="font-body text-label-sm text-on-surface-variant uppercase tracking-wider"
-          >
+          <label htmlFor="nationality" className="field-label">
             Where are you from?
           </label>
-          <img
-            src={countryFlag}
-            alt="Country flag"
-            className="h-5 rounded-sm"
-          />
+          <img src={countryFlag} alt="Country flag" className="h-4 rounded-[1px]" />
         </div>
 
         {children}
       </div>
 
-      <div className="space-y-2">
-        <label
-          htmlFor="nationalID"
-          className="font-body text-label-sm text-on-surface-variant uppercase tracking-wider"
-        >
+      <div>
+        <label htmlFor="nationalID" className="field-label">
           National ID number
         </label>
         <input
+          id="nationalID"
           defaultValue={nationalID}
           name="nationalID"
-          className="px-4 py-3 bg-surface-container-high border border-outline-variant/50 text-on-surface w-full rounded-lg focus:ring-1 focus:ring-secondary focus:border-secondary transition-colors"
+          className="field"
         />
       </div>
 
-      <div className="flex justify-end items-center gap-6">
-        <SubmitButton pendingLabel={"Updating..."}>Update profile</SubmitButton>
+      <div className="md:col-span-2 flex justify-end pt-xs">
+        <div className="w-full sm:w-auto sm:min-w-[220px]">
+          <SubmitButton pendingLabel={"Updating…"}>Update profile</SubmitButton>
+        </div>
       </div>
     </form>
   );

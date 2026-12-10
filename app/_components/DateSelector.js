@@ -11,6 +11,7 @@ import {
 import { DayPicker } from "react-day-picker";
 import "react-day-picker/style.css";
 import { useReservation } from "./ReservationContext";
+import CountUp from "./CountUp";
 
 function isAlreadyBooked(range, datesArr) {
   return (
@@ -91,10 +92,17 @@ function DateSelector({ cabin, bookedDates, settings, dailyDemand = null }) {
     };
   }, [dailyDemand]);
 
+  const legend = [
+    ["low", "Low"],
+    ["moderate", "Moderate"],
+    ["high", "High"],
+    ["peak", "Peak"],
+  ];
+
   return (
     <div className="flex flex-col">
       <DayPicker
-        className="pt-4 pb-2 place-self-center rdp-dark cabin-detail-rdp"
+        className="pt-xs pb-sm px-md place-self-center"
         mode="range"
         onSelect={handleSelect}
         selected={displayRange}
@@ -103,6 +111,7 @@ function DateSelector({ cabin, bookedDates, settings, dailyDemand = null }) {
         startMonth={new Date(2025, 7)}
         endMonth={new Date(2030, 11)}
         captionLayout="dropdown"
+        navLayout="around"
         numberOfMonths={1}
         animate
         disabled={(curDate) =>
@@ -113,46 +122,38 @@ function DateSelector({ cabin, bookedDates, settings, dailyDemand = null }) {
         modifiersClassNames={demandModifiersClassNames}
       />
 
-      {/* Demand Heatmap Legend */}
+      {/* Demand legend: what the shading on each day means */}
       {dailyDemand && (
-        <div className="flex items-center justify-center gap-3.5 pb-3 px-unit-lg flex-wrap border-b border-outline-variant/20 mx-4 mb-2">
-          <span className="flex items-center gap-1.5 text-xs font-body text-on-surface-variant">
-            <span className="w-2.5 h-2.5 rounded-full bg-emerald-400"></span> Low
-          </span>
-          <span className="flex items-center gap-1.5 text-xs font-body text-on-surface-variant">
-            <span className="w-2.5 h-2.5 rounded-full bg-amber-400"></span> Moderate
-          </span>
-          <span className="flex items-center gap-1.5 text-xs font-body text-on-surface-variant">
-            <span className="w-2.5 h-2.5 rounded-full bg-orange-400"></span> High
-          </span>
-          <span className="flex items-center gap-1.5 text-xs font-body text-on-surface-variant">
-            <span className="w-2.5 h-2.5 rounded-full bg-rose-400"></span> Peak
-          </span>
+        <div className="mx-lg pb-md flex items-center justify-center gap-md flex-wrap text-xs text-muted">
+          <span>Demand</span>
+          {legend.map(([level, label]) => (
+            <span key={level} className="flex items-center gap-2xs">
+              <span aria-hidden="true" className={`inline-block h-[10px] w-[10px] rounded-[1px] swatch-${level}`} />
+              {label}
+            </span>
+          ))}
         </div>
       )}
 
-      {/* Price Breakdown */}
+      {/* Price breakdown */}
       {numNights > 0 && (
-        <div className="mx-unit-lg mb-unit-md pt-unit-md border-t border-outline-variant/30 space-y-3">
-          <div className="flex justify-between font-body text-body-md text-on-surface-variant">
-            <span>
+        <dl className="mx-lg mb-md ruled num rise">
+          <div className="flex justify-between py-xs text-ink-2">
+            <dt>
               ${regularPrice - discount} × {numNights} nights
-            </span>
-            <span>${cabinPrice}</span>
+            </dt>
+            <dd className="m-0"><CountUp value={cabinPrice} prefix="$" /></dd>
           </div>
-          <div className="flex justify-between font-display text-body-md text-ds-primary pt-3 border-t border-outline-variant/30">
-            <span className="font-semibold">Total</span>
-            <span className="font-semibold">${cabinPrice}</span>
+          <div className="flex justify-between py-xs text-ink">
+            <dt>Total</dt>
+            <dd className="m-0 font-display text-xl"><CountUp value={cabinPrice} prefix="$" /></dd>
           </div>
-        </div>
+        </dl>
       )}
 
       {range?.from || range?.to ? (
-        <div className="px-unit-lg pb-unit-sm">
-          <button
-            className="w-full border border-outline-variant/50 py-2 px-4 text-sm font-body font-semibold text-on-surface-variant rounded-lg hover:bg-surface-container-high/50 transition-colors"
-            onClick={resetRange}
-          >
+        <div className="px-lg pb-sm">
+          <button type="button" className="link text-sm" onClick={resetRange}>
             Clear dates
           </button>
         </div>

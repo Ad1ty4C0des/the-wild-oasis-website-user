@@ -1,4 +1,3 @@
-import { PencilSquareIcon } from "@heroicons/react/24/solid";
 import { format, formatDistance, isPast, isToday, parseISO } from "date-fns";
 import DeleteReservation from "@/app/_components/DeleteReservation";
 import Image from "next/image";
@@ -23,74 +22,61 @@ function ReservationCard({ booking, onDelete }) {
     cabins: { name, image },
   } = booking;
 
+  const past = isPast(new Date(startDate));
+
   return (
-    <div className="glass-panel-subtle rounded-xl overflow-hidden flex group hover:scale-[1.005] transition-transform duration-500">
-      {/* Image */}
-      <div className="relative h-auto w-36 flex-shrink-0">
-        <Image
-          src={image}
-          fill
-          alt={`Cabin ${name}`}
-          className="object-cover opacity-80 group-hover:opacity-100 transition-opacity"
-        />
+    <li className="grid grid-cols-[96px_minmax(0,1fr)] sm:grid-cols-[136px_minmax(0,1fr)_auto] gap-x-lg gap-y-sm py-lg">
+      <div className="photo-tile aspect-[4/3] self-start">
+        <Image src={image} fill sizes="136px" alt={`Cabin ${name}`} className="photo object-cover" />
       </div>
 
-      {/* Content */}
-      <div className="flex-grow px-6 py-4 flex flex-col">
-        <div className="flex items-center justify-between mb-2">
-          <h3 className="font-display text-headline-md text-on-surface">
+      <div className="min-w-0">
+        <div className="flex items-baseline justify-between gap-md flex-wrap">
+          <h3>
             {numNights} nights in Cabin {name}
           </h3>
-          {isPast(new Date(startDate)) ? (
-            <span className="bg-secondary-container text-on-secondary-container h-7 px-3 uppercase text-label-sm font-bold flex items-center rounded-full">
-              past
-            </span>
-          ) : (
-            <span className="bg-primary-container text-on-primary-container h-7 px-3 uppercase text-label-sm font-bold flex items-center rounded-full">
-              upcoming
-            </span>
-          )}
+          <span className={`text-sm ${past ? "text-muted" : "text-accent"}`}>
+            {past ? "Past" : "Upcoming"}
+          </span>
         </div>
 
-        <p className="font-body text-body-md text-on-surface-variant">
+        <p className="mt-2xs text-ink-2">
           {format(new Date(startDate), "EEE, MMM dd yyyy")} (
           {isToday(new Date(startDate))
             ? "Today"
             : formatDistanceFromNow(startDate)}
-          ) &mdash; {format(new Date(endDate), "EEE, MMM dd yyyy")}
+          ) &ndash; {format(new Date(endDate), "EEE, MMM dd yyyy")}
         </p>
 
-        <div className="flex gap-5 mt-auto items-baseline pt-3">
-          <p className="font-display text-headline-md text-secondary">
-            ${totalPrice}
-          </p>
-          <p className="text-on-surface-variant">&bull;</p>
-          <p className="font-body text-body-md text-on-surface-variant">
-            {numGuests} guest{numGuests > 1 && "s"}
-          </p>
-          <p className="ml-auto font-body text-label-sm text-on-surface-variant opacity-60">
-            Booked {format(new Date(created_at), "EEE, MMM dd yyyy, p")}
-          </p>
-        </div>
+        <dl className="mt-sm flex flex-wrap gap-x-xl gap-y-2xs text-sm num">
+          <div className="flex gap-xs">
+            <dt className="text-muted">Total</dt>
+            <dd className="m-0 text-ink">${totalPrice}</dd>
+          </div>
+          <div className="flex gap-xs">
+            <dt className="text-muted">Guests</dt>
+            <dd className="m-0 text-ink">{numGuests}</dd>
+          </div>
+          <div className="flex gap-xs">
+            <dt className="text-muted">Booked</dt>
+            <dd className="m-0 text-ink-2">
+              {format(new Date(created_at), "EEE, MMM dd yyyy, p")}
+            </dd>
+          </div>
+        </dl>
       </div>
 
-      {/* Actions */}
-      <div className="flex flex-col border-l border-white/10 w-[100px]">
+      <div className="col-start-2 sm:col-start-3 sm:row-start-1 flex sm:flex-col items-start gap-x-lg gap-y-xs text-sm">
         {!isPast(startDate) ? (
           <>
-            <Link
-              href={`/account/reservations/edit/${id}`}
-              className="group/btn flex items-center gap-2 uppercase text-label-sm font-bold text-on-surface-variant border-b border-white/10 flex-grow px-3 hover:bg-secondary/20 transition-colors"
-            >
-              <PencilSquareIcon className="h-5 w-5 text-on-surface-variant group-hover/btn:text-secondary transition-colors" />
-              <span className="mt-1">Edit</span>
+            <Link href={`/account/reservations/edit/${id}`} className="link">
+              Edit
             </Link>
-
             <DeleteReservation bookingId={id} onDelete={onDelete} />
           </>
         ) : null}
       </div>
-    </div>
+    </li>
   );
 }
 

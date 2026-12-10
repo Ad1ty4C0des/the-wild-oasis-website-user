@@ -1,299 +1,388 @@
+/* Hallmark · shape: Gallery Hang · genre: editorial · theme: Atelier (deal 2/3, seed family-run-nature-retreat-renting-615b·22219417·2026-12-06·r0) · redesign: full
+ * hero: Ledge (/), Settled (/cabins, /about, /account) · nav: edge-aligned, wordmark and one action · footer: mast, the wordmark over the links · imagery: photographs · signature: each cabin hung as a matted print with its wall label, and the booking set as a letterpress card
+ * axes: light/roman-serif/cool · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S3 R4 V4 · weakest: S, the reveals are many; each is one short fade and rise, armed only below the fold */
+/* Hallmark · pass 2 · dark mode (system + toggle), softer radii, motion: entrance, scroll reveal, photo hover, hero air (WebGL), booking micro-motion; every piece has a reduced-motion path */
+/* Hallmark · waive 11 · the cabin photographs zoom slowly on hover · the owner asked for photos coming alive; the zoom stays inside the frame and stops under reduced motion */
+/* Hallmark · waive 8 · curated sanctuaries follow the hero, as before · the cabins keep their order, each hung as a print */
+/* Hallmark · dropped "Welcome to Seclusion" eyebrow · 9 names it */
+/* Hallmark · dropped the repeated "A luxurious retreat designed…" blurb on cabin cards · 58 names it (the same 24 words on every card) */
+/* Hallmark · reworded "Experience modern organic luxury in our secluded cabins. A sanctuary where raw nature meets sophisticated design." to "Secluded timber cabins where raw nature meets sophisticated design" · 44b/58 name the hero sentence length */
+/* Hallmark · reworded "Welcome back, {name}." to "Your guest area" and "Welcome back" (login) to "Sign in" · unslop copy pass names greeting heads */
+/* Hallmark · answered: amenity icons removed (Material Symbols); one icon set (heroicons outline) remains for controls */
+@import url("./tokens.css");
+@import url("./base.css");
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+/* Preflight resets heads; give them back the Atelier voice. */
 @layer base {
-  html {
-    scroll-behavior: smooth;
+  :root {
+    --font-body: var(--font-hanken), "Hanken Grotesk", system-ui, sans-serif;
+    --grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='1.15' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.2  0 0 0 0 0.15  0 0 0 0 0.1  0 0 0 0.55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    --fibre: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='f'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.3  0 0 0 0 0.25  0 0 0 0 0.2  0 0 0 0.12 0'/></filter><rect width='100%' height='100%' filter='url(%23f)'/></svg>");
+  }
+
+  body {
+    color: var(--color-ink-2);
+    line-height: 1.6;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: var(--display-weight);
+    color: var(--color-ink);
+    letter-spacing: var(--tracking-display);
+    line-height: 1.05;
+    overflow-wrap: break-word;
+    min-width: 0;
+    text-wrap: balance;
+  }
+  h1 { font-size: var(--text-display); max-width: 20ch; }
+  h2 { font-size: var(--text-section); max-width: 30ch; }
+  h3 { font-size: var(--text-title); font-weight: var(--serif-small); line-height: 1.2; letter-spacing: 0; }
+
+  :focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+    transition: none;
   }
 
   ::selection {
-    background-color: rgba(181, 204, 192, 0.3);
-    color: #d0e8dc;
+    background: color-mix(in oklab, var(--color-accent) 22%, transparent);
+    color: var(--color-ink);
   }
 }
 
 @layer components {
-  /* Glassmorphism panels */
-  .glass-panel {
-    background: rgba(26, 46, 38, 0.6);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+  /* The one control: hairline ink, fills ink on hover. */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-xs);
+    min-height: 52px;
+    padding: 0 var(--space-lg);
+    border: var(--rule-hair) solid var(--color-ink);
+    border-radius: var(--radius-pill);
+    background: transparent;
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    font-size: var(--text-md);
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+  }
+  .btn:hover { background: var(--color-ink); color: var(--color-paper); }
+  .btn:active { transform: scale(0.98); }
+  .btn:disabled,
+  .btn[aria-disabled="true"] { border-color: var(--color-rule); color: var(--color-muted); background: transparent; cursor: not-allowed; transform: none; }
+  .btn-small { min-height: 40px; padding: 0 var(--space-md); font-size: var(--text-sm); }
+  .btn-block { width: 100%; }
+
+  /* The underlined link, slate underline. */
+  .link {
+    color: var(--color-ink);
+    text-decoration: underline;
+    text-decoration-color: var(--color-accent);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.22em;
+    transition: text-decoration-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+  }
+  .link:hover { color: var(--color-accent); text-decoration-color: var(--color-ink); }
+
+  /* Quiet nav link. */
+  .nav-link {
+    color: var(--color-ink-2);
+    text-decoration: none;
+    padding-block: var(--space-xs);
+    border-bottom: var(--rule-hair) solid transparent;
+    transition: color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+  }
+  .nav-link:hover { color: var(--color-ink); border-bottom-color: var(--color-ink); }
+  .nav-link[aria-current="page"] { color: var(--color-ink); border-bottom-color: var(--color-accent); }
+
+  /* Cotton card stock, lit from the top left. */
+  .stock {
+    position: relative;
+    border-radius: var(--radius-stock);
+    background: var(--fibre) 0 0 / 220px, linear-gradient(160deg, var(--card-lit), var(--color-card) 55%, var(--card-shade));
+    box-shadow: var(--shadow-card), inset 1px 1px 0 var(--lit);
+    color: var(--color-ink-2);
+  }
+  .stock-frame::before {
+    content: "";
+    position: absolute;
+    inset: 0.875rem;
+    border: var(--rule-hair) solid var(--color-card-edge);
+    border-radius: calc(var(--radius-stock) - 0.875rem + 2px);
+    pointer-events: none;
+  }
+  .pressed { text-shadow: 0 1px 0 var(--lit); }
+
+  /* A photograph hung as a print on a thin cotton mat. */
+  .print {
+    position: relative;
+    padding: var(--space-sm);
+    border-radius: var(--radius-mat);
+    background: var(--color-card);
+    box-shadow: var(--shadow-card), inset 1px 1px 0 var(--lit);
+  }
+  .print-image { position: relative; overflow: hidden; border-radius: var(--radius-photo); background: var(--color-paper-3); }
+  /* A photograph on its own, no mat: the cabin grid. */
+  .photo-tile { position: relative; overflow: hidden; border-radius: var(--radius-bubble); background: var(--color-paper-3); isolation: isolate; }
+  .photo { filter: sepia(0.28) saturate(0.89) contrast(0.94); }
+
+  /* Lists and tables open on an ink rule. */
+  .ruled { border-top: var(--rule-head) solid var(--color-muted); }
+  .ruled > * + * { border-top: var(--rule-hair) solid var(--color-rule); }
+  .hairline { border-color: var(--color-rule); }
+
+  .wall-label { font-size: var(--text-sm); color: var(--color-muted); }
+
+  .dropcap::first-letter {
+    float: left;
+    font: var(--serif-small) 3.3em/0.8 var(--font-display);
+    padding: 0.1em 0.1em 0 0;
+    color: var(--color-accent);
   }
 
-  .glass-panel-light {
-    background: rgba(255, 255, 255, 0.05);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+  /* Fields: a label over a ruled line. */
+  .field-label { display: block; font-size: var(--text-sm); color: var(--color-muted); margin-bottom: var(--space-2xs); }
+  .field {
+    width: 100%;
+    background: transparent;
+    border: 0;
+    border-bottom: var(--rule-hair) solid var(--color-ink-2);
+    border-radius: 0;
+    padding: var(--space-xs) 0;
+    color: var(--color-ink);
+    font-size: var(--text-md);
+    transition: border-color var(--dur-short) var(--ease-out);
   }
-
-  .glass-panel-subtle {
-    background: rgba(27, 32, 38, 0.4);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 255, 255, 0.05);
+  .field:hover { border-bottom-color: var(--color-ink); }
+  .field:focus-visible { outline: none; border-bottom: 2px solid var(--color-focus); }
+  .field:disabled { color: var(--color-muted); border-bottom-style: dashed; border-bottom-color: var(--color-rule); cursor: not-allowed; }
+  .field::placeholder { color: var(--color-muted); }
+  select.field {
+    appearance: none;
+    cursor: pointer;
+    padding-right: var(--space-lg);
+    background-image: linear-gradient(45deg, transparent 50%, var(--color-ink-2) 50%), linear-gradient(135deg, var(--color-ink-2) 50%, transparent 50%);
+    background-position: calc(100% - 10px) 55%, calc(100% - 5px) 55%;
+    background-size: 5px 5px;
+    background-repeat: no-repeat;
   }
+  textarea.field { resize: vertical; min-height: 88px; line-height: 1.5; }
 
-  .ghost-border {
-    border: 1px solid rgba(255, 255, 255, 0.1);
+  /* The air behind the hero: limewash with grain. */
+  .air { position: relative; isolation: isolate; }
+  .air::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image: var(--grain);
+    background-size: 180px;
+    opacity: var(--grain-opacity);
+    mix-blend-mode: var(--grain-blend);
+    pointer-events: none;
   }
+  .hero-air {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 1.2s var(--ease-out);
+    pointer-events: none;
+    -webkit-mask-image: linear-gradient(to bottom, var(--color-ink) 65%, transparent);
+    mask-image: linear-gradient(to bottom, var(--color-ink) 65%, transparent);
+  }
+  .hero-air[data-ready] { opacity: 1; }
 
-  /* Spinner */
   .spinner {
-    margin: 3.2rem auto 1.6rem;
-    width: 60px;
+    margin: var(--space-2xl) auto var(--space-lg);
+    width: 40px;
     aspect-ratio: 1;
     border-radius: 50%;
-    border: 3px solid #1a2e26;
-    border-right-color: #b5ccc0;
-    animation: rotate 1s infinite linear;
+    border: 1px solid var(--color-rule);
+    border-right-color: var(--color-ink);
+    animation: rotate 1.2s infinite linear;
   }
-
   .spinner-mini {
-    margin: 0;
-    width: 20px;
+    width: 16px;
     aspect-ratio: 1;
     border-radius: 50%;
-    border: 2px solid #b5ccc0;
+    border: 1px solid var(--color-muted);
     border-right-color: transparent;
-    animation: rotate 1s infinite linear;
+    animation: rotate 1.2s infinite linear;
+  }
+  @keyframes rotate { to { transform: rotate(1turn); } }
+
+  /* ── Motion. One curve (--ease-out); transform and opacity only. ── */
+  .rise { animation: rise var(--dur-long) var(--ease-out) both; }
+  @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+  /* Hero text arrives line by line; the print settles in after it. */
+  .stagger > * { animation: rise 700ms var(--ease-out) both; }
+  .stagger > :nth-child(2) { animation-delay: 90ms; }
+  .stagger > :nth-child(3) { animation-delay: 180ms; }
+  .settle { animation: settle 1000ms var(--ease-out) 160ms both; }
+  @keyframes settle { from { opacity: 0; transform: translateY(14px) scale(1.015); } to { opacity: 1; transform: none; } }
+
+  /* Scroll reveal: armed by ScrollReveal only for elements below the fold. */
+  .js-motion .reveal { opacity: 0; transform: translateY(18px); transition: opacity 700ms var(--ease-out), transform 700ms var(--ease-out); transition-delay: var(--reveal-delay, 0ms); }
+  .js-motion .reveal.is-in { opacity: 1; transform: none; }
+
+  /* Each page arrives with a short fade (opacity only: no transformed ancestor for sticky or fixed children). */
+  .page-fade { animation: fade 320ms var(--ease-out) both; }
+  @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+
+  /* Photo hover: a slow zoom inside the frame; the name's underline draws in. */
+  .photo-zoom img { transition: transform 900ms var(--ease-out); }
+  .group:hover .photo-zoom img, .group:focus-visible .photo-zoom img { transform: scale(1.045); }
+  .draw-underline {
+    background-image: linear-gradient(var(--color-accent), var(--color-accent));
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    background-size: 0% 1px;
+    padding-bottom: var(--space-3xs);
+    transition: background-size var(--dur-long) var(--ease-out);
+  }
+  .group:hover .draw-underline, .group:focus-visible .draw-underline { background-size: 100% 1px; }
+
+  /* Header: paper and hairline fade in once the page scrolls; the logo eases smaller. */
+  .site-header::before, .site-header::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity var(--dur-long) var(--ease-out); }
+  .site-header::before { background: var(--color-paper); }
+  .site-header::after { border-bottom: var(--rule-hair) solid var(--color-rule); box-shadow: var(--shadow-bar); }
+  .site-header[data-scrolled]::before, .site-header[data-scrolled]::after { opacity: 1; }
+  .logo-mark { transition: transform var(--dur-long) var(--ease-out); transform-origin: left center; }
+  .site-header[data-scrolled] .logo-mark { transform: scale(0.85); }
+
+  /* The filter's marker slides between choices. */
+  .filter-marker { box-shadow: inset 0 0 0 1px var(--color-card-edge), var(--shadow-chip); transition: transform var(--dur-long) var(--ease-out); }
+
+  /* Chat opens from its button; the theme icon turns in. */
+  .pop-in { transform-origin: bottom right; animation: pop 260ms var(--ease-out) both; }
+  @keyframes pop { from { opacity: 0; transform: translateY(8px) scale(0.97); } to { opacity: 1; transform: none; } }
+  .icon-turn { animation: turn 360ms var(--ease-out) both; }
+  @keyframes turn { from { opacity: 0; transform: rotate(-40deg) scale(0.8); } to { opacity: 1; transform: none; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .js-motion .reveal { opacity: 1; transform: none; }
+    .group:hover .photo-zoom img { transform: none; }
   }
 
-  @keyframes rotate {
-    to {
-      transform: rotate(1turn);
-    }
+  /* The Hairline figure, drawn in the Atelier inks. */
+  .hairline-stage {
+    --hairline-plate: var(--color-paper);
+    --hairline-hi: var(--color-ink);
+    --hairline-edge: var(--color-muted);
+    --hairline-mid: var(--color-pencil);
+    --hairline-lo: var(--color-rule);
+    --hairline-stroke: 1;
   }
 
-  /* Hide scrollbar for clean horizontal scroll areas */
-  .no-scrollbar::-webkit-scrollbar {
-    display: none;
-  }
-  .no-scrollbar {
-    -ms-overflow-style: none;
-    scrollbar-width: none;
-  }
+  .chat-scrollbar { scrollbar-width: thin; scrollbar-color: var(--color-rule) transparent; }
 }
 
-/* Date picker overrides for dark theme (react-day-picker v9) */
+/* ── react-day-picker v9, set as a ringed day picker on card stock ───── */
 .rdp-root {
-  --rdp-cell-size: 36px !important;
-  --rdp-accent-color: #c69963 !important;
-  
-  /* Fixes the white background styling bug in ranges */
-  --rdp-accent-background-color: rgba(198, 153, 99, 0.18) !important;
-  --rdp-range_middle-background-color: rgba(198, 153, 99, 0.12) !important;
-  --rdp-range_middle-color: #dee3eb !important;
-  
-  --rdp-range_start-color: #0f141a !important;
-  --rdp-range_start-date-background-color: #c69963 !important;
-  --rdp-range_end-color: #0f141a !important;
-  --rdp-range_end-date-background-color: #c69963 !important;
-  
-  --rdp-today-color: #efbe85 !important;
+  --rdp-day-height: 38px !important;
+  --rdp-day-width: 38px !important;
+  --rdp-day_button-height: 36px !important;
+  --rdp-day_button-width: 36px !important;
+  --rdp-day_button-border-radius: 2px !important;
+  --rdp-accent-color: var(--color-ink) !important;
+  --rdp-accent-background-color: var(--color-paper-2) !important;
+  --rdp-range_middle-background-color: var(--color-paper-2) !important;
+  --rdp-range_middle-color: var(--color-ink) !important;
+  --rdp-range_start-color: var(--color-paper) !important;
+  --rdp-range_start-date-background-color: var(--color-ink) !important;
+  --rdp-range_end-color: var(--color-paper) !important;
+  --rdp-range_end-date-background-color: var(--color-ink) !important;
+  --rdp-today-color: var(--color-accent) !important;
+  --rdp-selected-border: 1px solid var(--color-ink) !important;
+  --rdp-disabled-opacity: 0.35 !important;
   margin: 0 !important;
+  font-family: var(--font-body);
+  color: var(--color-ink);
 }
-
-/* Make date picker text readable on dark backgrounds */
-.rdp-root button,
-.rdp-root span {
-  color: #dee3eb;
+.rdp-root button { color: var(--color-ink); }
+.rdp-root .rdp-weekday { color: var(--color-muted); font-size: var(--text-xs); font-weight: 400; opacity: 1; }
+.rdp-root .rdp-caption_label { font-family: var(--font-display); font-weight: var(--serif-small); font-size: var(--text-lg); color: var(--color-ink); }
+.rdp-root .rdp-chevron { fill: var(--color-ink-2) !important; }
+.rdp-root .rdp-day:not(.rdp-disabled):not(.rdp-selected) .rdp-day_button:hover { box-shadow: inset 0 0 0 1px var(--color-ink); }
+.rdp-root .rdp-today:not(.rdp-selected) .rdp-day_button { color: var(--color-accent); text-decoration: underline; text-underline-offset: 3px; }
+.rdp-root .rdp-day_button:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 1px; }
+/* Caption: month and year centred, the two arrows outside them, never on top. */
+.rdp-root { --rdp-nav_button-width: 32px; --rdp-nav_button-height: 32px; --rdp-nav-height: 40px; --rdp-dropdown-gap: var(--space-xs); }
+.rdp-root .rdp-month_caption { align-items: center; }
+.rdp-root .rdp-button_previous, .rdp-root .rdp-button_next {
+  width: var(--rdp-nav_button-width); height: var(--rdp-nav-height);
+  justify-content: center; border-radius: var(--radius-pill);
+  transition: background-color var(--dur-short) var(--ease-out);
 }
-
-/* Day hover states */
-.rdp-root .rdp-focusable:not(.rdp-disabled):not(.rdp-selected) button:hover {
-  background-color: rgba(198, 153, 99, 0.15) !important;
-}
-
-/* Today indicator style */
-.rdp-root .rdp-today:not(.rdp-outside):not(.rdp-range_start):not(.rdp-range_end) button {
-  font-weight: bold !important;
-  color: #efbe85 !important;
-}
-
-/* Fix dropdown select list styling (ugly white dropdowns with white text) */
-.rdp-root select,
-.rdp-root option {
-  background-color: #1b2026 !important;
-  color: #dee3eb !important;
-}
-
-/* Beautiful dropdown root container with subtle scale, hover & micro-animations */
+.rdp-root .rdp-button_previous:hover:not(:disabled), .rdp-root .rdp-button_next:hover:not(:disabled) { background-color: var(--color-paper-2); }
+.rdp-root .rdp-button_previous:focus-visible, .rdp-root .rdp-button_next:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 0; }
+.rdp-root .rdp-chevron { width: 14px; height: 14px; }
 .rdp-root .rdp-dropdown_root {
-  background-color: rgba(255, 255, 255, 0.05) !important;
-  border: 1px solid rgba(255, 255, 255, 0.08) !important;
-  border-radius: 8px !important;
-  padding: 4px 10px !important;
-  display: inline-flex !important;
-  align-items: center !important;
-  gap: 6px !important;
-  cursor: pointer !important;
-  position: relative !important;
-  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  border: var(--rule-hair) solid var(--color-rule) !important;
+  border-radius: var(--radius-pill) !important;
+  padding: var(--space-3xs) var(--space-sm) !important;
+  transition: border-color var(--dur-short) var(--ease-out);
+}
+.rdp-root .rdp-dropdown_root .rdp-caption_label { font-size: var(--text-md); gap: var(--space-2xs); }
+.rdp-root .rdp-dropdown_root .rdp-chevron { width: 10px; height: 10px; }
+.rdp-root .rdp-dropdown_root:hover { border-color: var(--color-ink) !important; }
+.rdp-root .rdp-dropdown:focus-visible ~ .rdp-caption_label { outline: none; }
+.rdp-root .rdp-dropdown_root:has(.rdp-dropdown:focus-visible) { border-color: var(--color-focus) !important; box-shadow: 0 0 0 1px var(--color-focus); }
+.rdp-root select, .rdp-root option { background-color: var(--color-card); color: var(--color-ink); font-family: var(--font-body); font-size: var(--text-sm); }
+
+/* Where the browser allows it, the open list is drawn in the house style too. */
+@supports (appearance: base-select) {
+  .rdp-root select.rdp-dropdown, .rdp-root select.rdp-dropdown::picker(select),
+  select.field, select.field::picker(select) { appearance: base-select; }
+  select.field::picker-icon { display: none; } /* the field keeps its own drawn chevron */
+  .rdp-root select.rdp-dropdown::picker(select), select.field::picker(select) {
+    margin-block: var(--space-2xs);
+    padding: var(--space-2xs);
+    max-height: 280px;
+    border: 0;
+    border-radius: var(--radius-bubble);
+    background: var(--color-card);
+    color: var(--color-ink-2);
+    box-shadow: var(--shadow-card);
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-rule) transparent;
+  }
+  .rdp-root select.rdp-dropdown option, select.field option {
+    font-weight: 400;
+    padding: var(--space-2xs) var(--space-sm);
+    border-radius: var(--radius-photo);
+    background: transparent;
+    color: var(--color-ink-2);
+  }
+  select.field option { font-size: var(--text-sm); }
+  select.field option[value=""] { color: var(--color-muted); }
+  .rdp-root select.rdp-dropdown option::checkmark, select.field option::checkmark { display: none; }
+  .rdp-root select.rdp-dropdown option:hover, .rdp-root select.rdp-dropdown option:focus-visible,
+  select.field option:hover, select.field option:focus-visible { background: var(--color-paper-2); color: var(--color-ink); outline: none; }
+  .rdp-root select.rdp-dropdown option:checked, select.field option:checked:not([value=""]) { background: var(--color-ink); color: var(--color-paper); }
 }
 
-/* Hover state: slight slide up and background glow */
-.rdp-root .rdp-dropdown_root:hover {
-  background-color: rgba(255, 255, 255, 0.09) !important;
-  border-color: rgba(198, 153, 99, 0.4) !important;
-  transform: translateY(-1px);
-}
-
-/* Focus state: golden bronze border glow */
-.rdp-root .rdp-dropdown_root:focus-within {
-  background-color: rgba(255, 255, 255, 0.12) !important;
-  border-color: #c69963 !important;
-  box-shadow: 0 0 0 2px rgba(198, 153, 99, 0.2) !important;
-}
-
-/* Chevron icons inside dropdowns with rotating transition on active */
-.rdp-root .rdp-chevron {
-  fill: #c69963 !important;
-  transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
-}
-
-.rdp-root .rdp-dropdown_root:hover .rdp-chevron {
-  transform: scale(1.1);
-}
-
-.rdp-root .rdp-dropdown_root:focus-within .rdp-chevron {
-  transform: rotate(180deg);
-}
-
-.rdp-root select {
-  cursor: pointer !important;
-  outline: none !important;
-  border: none !important;
-}
-
-/* Disable the browser's default highlight/outline boxes on the inner labels and select when focused */
-.rdp-root .rdp-dropdown:focus-visible ~ .rdp-caption_label,
-.rdp-root select:focus,
-.rdp-root select:focus-visible,
-.rdp-root .rdp-dropdown_root:focus-visible {
-  outline: none !important;
-  box-shadow: none !important;
-  border: none !important;
-}
-
-/* Compact date picker for cabin detail booking widget */
-.cabin-detail-rdp .rdp-root {
-  --rdp-cell-size: 30px !important;
-  font-size: 13px;
-}
-.cabin-detail-rdp {
-  transform: scale(0.92);
-  transform-origin: top center;
-}
-
-/* ── Form Select / Guest Dropdown Container Styling & Animations ───── */
-.form-select-container {
-  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
-  cursor: pointer !important;
-}
-
-/* Hover: subtle lift and border accent highlight */
-.form-select-container:hover {
-  background-color: #252a31 !important; /* surface-container-high hover state */
-  border-color: rgba(198, 153, 99, 0.4) !important;
-  transform: translateY(-1px);
-}
-
-/* Focus-within active state: gold-bronze border glow matching date selector */
-.form-select-container:focus-within {
-  background-color: #252a31 !important;
-  border-color: #c69963 !important;
-  box-shadow: 0 0 0 2px rgba(198, 153, 99, 0.2) !important;
-}
-
-/* Make select and option elements look beautiful and dark inside form dropdowns */
-select#numGuests {
-  cursor: pointer !important;
-  outline: none !important;
-  border: none !important;
-  appearance: none !important; /* hide default browser arrows to style cleanly */
-  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23c69963'%3e%3cpath d='M7 10l5 5 5-5z'/%3e%3c/svg%3e") !important;
-  background-repeat: no-repeat !important;
-  background-position: right 12px center !important;
-  background-size: 20px !important;
-  padding-right: 32px !important; /* space for custom arrow */
-}
-
-select#numGuests option {
-  background-color: #1b2026 !important;
-  color: #dee3eb !important;
-  padding: 10px 14px !important;
-}
-
-/* Material Symbols for amenity icons */
-.material-symbols-outlined {
-  font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
-}
-
-
-/* ── Dynamic Pricing Heatmap Styles ───── */
-.demand-low .rdp-day_button,
-.demand-low.rdp-day_button {
-  background-color: rgba(52, 211, 153, 0.08) !important;
-  border-radius: 6px;
-}
-.demand-low .rdp-day_button:hover,
-.demand-low.rdp-day_button:hover {
-  background-color: rgba(52, 211, 153, 0.2) !important;
-}
-
-.demand-moderate .rdp-day_button,
-.demand-moderate.rdp-day_button {
-  background-color: rgba(251, 191, 36, 0.08) !important;
-  border-radius: 6px;
-}
-.demand-moderate .rdp-day_button:hover,
-.demand-moderate.rdp-day_button:hover {
-  background-color: rgba(251, 191, 36, 0.2) !important;
-}
-
-.demand-high .rdp-day_button,
-.demand-high.rdp-day_button {
-  background-color: rgba(251, 146, 60, 0.1) !important;
-  border-radius: 6px;
-}
-.demand-high .rdp-day_button:hover,
-.demand-high.rdp-day_button:hover {
-  background-color: rgba(251, 146, 60, 0.22) !important;
-}
-
-.demand-peak .rdp-day_button,
-.demand-peak.rdp-day_button {
-  background-color: rgba(244, 63, 94, 0.12) !important;
-  border-radius: 6px;
-}
-.demand-peak .rdp-day_button:hover,
-.demand-peak.rdp-day_button:hover {
-  background-color: rgba(244, 63, 94, 0.25) !important;
-}
-
-/* ── Custom Sleek Chat Scrollbar ───── */
-.chat-scrollbar {
-  scrollbar-width: thin;
-  scrollbar-color: rgba(198, 153, 99, 0.35) transparent;
-}
-
-.chat-scrollbar::-webkit-scrollbar {
-  width: 5px;
-}
-
-.chat-scrollbar::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-.chat-scrollbar::-webkit-scrollbar-thumb {
-  background: rgba(198, 153, 99, 0.3);
-  border-radius: 9999px;
-  transition: background-color 0.2s ease;
-}
-
-.chat-scrollbar::-webkit-scrollbar-thumb:hover {
-  background: rgba(198, 153, 99, 0.6);
-}
+/* Demand shading: the four stains, faint, meaning low to peak. */
+.demand-low:not(.rdp-selected) .rdp-day_button { background-color: color-mix(in oklab, var(--stain-2) 16%, transparent) !important; }
+.demand-moderate:not(.rdp-selected) .rdp-day_button { background-color: color-mix(in oklab, var(--stain-3) 16%, transparent) !important; }
+.demand-high:not(.rdp-selected) .rdp-day_button { background-color: color-mix(in oklab, var(--stain-3) 30%, transparent) !important; }
+.demand-peak:not(.rdp-selected) .rdp-day_button { background-color: color-mix(in oklab, var(--stain-1) 30%, transparent) !important; }
+.swatch-low { background: color-mix(in oklab, var(--stain-2) 45%, var(--color-card)); }
+.swatch-moderate { background: color-mix(in oklab, var(--stain-3) 40%, var(--color-card)); }
+.swatch-high { background: color-mix(in oklab, var(--stain-3) 75%, var(--color-card)); }
+.swatch-peak { background: color-mix(in oklab, var(--stain-1) 75%, var(--color-card)); }

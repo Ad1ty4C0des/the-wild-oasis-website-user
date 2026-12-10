@@ -14,31 +14,24 @@ export default function Page({ searchParams }) {
   const filter = searchParams?.capacity ?? "all";
 
   return (
-    <div className="pt-32 pb-section-padding">
-      <div className="max-w-container-max mx-auto px-gutter">
-        {/* Page Header */}
-        <div className="mb-unit-xl text-center md:text-left max-w-2xl">
-          <h1 className="font-display text-display-lg-mobile md:text-display-lg text-on-surface mb-unit-sm">
-            Our Cabins
-          </h1>
-          <p className="font-body text-body-lg text-on-surface-variant">
-            Discover your perfect sanctuary. Each of our cabins is uniquely
-            designed to blend luxurious comfort with the raw beauty of the
-            surrounding wilderness.
-          </p>
-        </div>
-
-        {/* Filter Bar */}
-        <div className="flex justify-start mb-unit-xl">
-          <Filter />
-        </div>
-
-        {/* Cabins Grid */}
-        <Suspense fallback={<Spinner />} key={filter}>
-          <CabinList filter={filter} />
-          <ReservationReminder />
-        </Suspense>
+    <div className="max-w-container mx-auto px-gutter pt-2xl md:pt-3xl">
+      <div className="grid grid-cols-1 md:grid-cols-12 gap-cols items-end pb-lg stagger">
+        <h1 className="md:col-span-6">Our cabins</h1>
+        <p className="md:col-span-5 md:col-start-8">
+          Discover your perfect sanctuary. Each of our cabins is uniquely
+          designed to blend luxurious comfort with the raw beauty of the
+          surrounding wilderness.
+        </p>
       </div>
+
+      <div className="py-lg">
+        <Filter />
+      </div>
+
+      <Suspense fallback={<Spinner />} key={filter}>
+        <CabinList filter={filter} />
+        <ReservationReminder />
+      </Suspense>
     </div>
   );
 }

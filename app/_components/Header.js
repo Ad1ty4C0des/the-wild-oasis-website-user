@@ -1,14 +1,15 @@
 import Navigation from "@/app/_components/Navigation";
 import Logo from "@/app/_components/Logo";
+import HeaderShell from "@/app/_components/HeaderShell";
 
 function Header() {
   return (
-    <header className="fixed top-0 w-full z-50 bg-surface/60 backdrop-blur-xl border-b border-white/10 shadow-sm transition-all duration-300">
-      <div className="flex justify-between items-center px-4 md:px-gutter py-3 md:py-unit-md max-w-container-max mx-auto">
+    <HeaderShell>
+      <div className="relative max-w-container mx-auto px-gutter h-[72px] flex items-center justify-between gap-lg">
         <Logo />
         <Navigation />
       </div>
-    </header>
+    </HeaderShell>
   );
 }
 

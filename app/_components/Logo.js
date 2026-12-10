@@ -6,17 +6,17 @@ function Logo() {
   return (
     <Link
       href="/"
-      className="flex items-center gap-3 z-10 group"
+      className="flex items-center gap-sm text-ink no-underline rounded-control"
     >
       <Image
         src={logo}
         quality={100}
-        height="44"
-        width="44"
+        height="40"
+        width="40"
         alt="The Wild Oasis logo"
-        className="transition-transform duration-500 group-hover:scale-105"
+        className="logo-mark"
       />
-      <span className="hidden sm:block font-display text-headline-md font-bold text-ds-primary tracking-tight">
+      <span className="hidden sm:block font-display text-xl font-normal tracking-normal">
         The Wild Oasis
       </span>
     </Link>

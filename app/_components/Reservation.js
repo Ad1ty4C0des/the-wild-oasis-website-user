@@ -6,6 +6,7 @@ import { getBookedDatesByCabinId, getSettings } from "../_lib/data-service";
 import { getCabinDemandData } from "../_lib/demand-service";
 import { auth } from "../_lib/auth";
 
+// The booking as a letterpress card on cotton stock.
 async function Reservation({ cabin }) {
   const [settings, bookedDates, demandData] = await Promise.all([
     getSettings(),
@@ -15,47 +16,36 @@ async function Reservation({ cabin }) {
   const session = await auth();
 
   return (
-    <div className="rounded-xl bg-surface-container/40 backdrop-blur-xl border border-white/10 shadow-[0_8px_32px_rgba(26,46,38,0.2)] overflow-hidden">
-      {/* Price Header + Dynamic Demand Badge */}
-      <div className="px-unit-lg pt-unit-lg pb-unit-md space-y-3">
-        <div className="flex items-baseline justify-between flex-wrap gap-2">
-          <div>
-            <span className="font-display text-headline-lg text-ds-primary">
-              {cabin.discount > 0 ? (
-                <>
-                  ${cabin.regularPrice - cabin.discount}
-                  <span className="text-body-md text-on-surface-variant line-through ml-2">
-                    ${cabin.regularPrice}
-                  </span>
-                </>
-              ) : (
-                <>${cabin.regularPrice}</>
-              )}
+    <div className="stock">
+      <div className="px-lg pt-lg pb-md border-b border-card-edge">
+        <p className="pressed text-sm text-muted">Reserve Cabin {cabin.name}</p>
+        <div className="mt-xs flex items-baseline justify-between flex-wrap gap-sm">
+          <p className="pressed num text-ink">
+            <span className="font-display font-light text-display-s tracking-[var(--tracking-statement)] leading-none">
+              ${cabin.regularPrice - cabin.discount}
             </span>
-            <span className="font-body text-body-md text-on-surface-variant">
-              {" "}
-              / night
-            </span>
-          </div>
+            {cabin.discount > 0 && (
+              <span className="text-muted line-through ml-xs">
+                ${cabin.regularPrice}
+              </span>
+            )}
+            <span className="text-muted"> a night</span>
+          </p>
 
           {demandData && (
             <DemandBadge demandLevel={demandData.currentDemandLevel} />
           )}
         </div>
 
-        {/* AI-Powered Pricing Insight */}
         {demandData && (
           <Suspense
-            fallback={
-              <div className="h-12 bg-surface-container-high/40 rounded-xl animate-pulse" />
-            }
+            fallback={<p className="mt-md text-sm text-muted">Reading the season…</p>}
           >
             <PricingInsight cabin={cabin} demandData={demandData} />
           </Suspense>
         )}
       </div>
 
-      {/* Realtime Date Selector + Reservation Form */}
       <RealtimeReservation
         cabin={cabin}
         settings={settings}

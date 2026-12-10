@@ -19,7 +19,7 @@ export default async function Page({ params }) {
   const cabin = await getCabin(params.cabinId);
 
   return (
-    <div className="pt-28 pb-section-padding px-gutter max-w-container-max mx-auto">
+    <div className="max-w-container mx-auto px-gutter pt-xl md:pt-2xl">
       <Cabin cabin={cabin} />
     </div>
   );
